@@ -1,0 +1,6 @@
+<nav class="settings-nav" aria-label="设置导航">
+  <div class="settings-nav__title">设置</div>
+  <a href="/settings" {% if boot.page == 'settings' %}aria-current="page"{% endif %}>偏好</a>
+  <a href="/settings/instruments" {% if boot.page == 'settings-instruments' %}aria-current="page"{% endif %}>乐器</a>
+  <a href="/settings/renders" {% if boot.page == 'settings-renders' %}aria-current="page"{% endif %}>渲染任务</a>
+</nav>

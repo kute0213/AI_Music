@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}项目{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="/static/css/studio.css?v={{ boot.version }}">{% endblock %}
+{% block body_class %}studio-page{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block body %}
+<div class="studio-body">
+  <div class="studio-toolbar">
+    <div class="toolbar-group">
+      <a class="btn btn--sm btn--ghost" href="/library">← 项目</a>
+      <input class="studio-toolbar__title" id="projectTitle" value="未命名项目" aria-label="项目名称">
+      <span class="badge badge--muted" id="saveState">未保存</span>
+    </div>
+    <span class="spacer"></span>
+    <div class="toolbar-group">
+      <button class="btn btn--sm" id="undoBtn" title="撤销（Ctrl+Z）">撤销</button>
+      <button class="btn btn--sm" id="redoBtn" title="重做（Ctrl+Shift+Z）">重做</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn--sm" id="aiBtn">AI 生成</button>
+      <button class="btn btn--sm" id="exportBtn">导出</button>
+      <button class="btn btn--sm btn--primary" id="saveBtn">保存</button>
+    </div>
+  </div>
+
+  <div class="studio-grid">
+    <aside class="studio-panel studio-panel--left">
+      <div class="studio-panel__head">
+        <span>轨道</span>
+        <button class="btn--icon" id="addTrackBtn" title="添加轨道" aria-label="添加轨道">+</button>
+      </div>
+      <div class="track-list" id="trackList" role="listbox" aria-label="轨道列表"></div>
+    </aside>
+
+    <section class="roll-area">
+      <canvas class="ruler-canvas" id="rulerCanvas" height="26"></canvas>
+      <div class="roll-scroll" id="rollScroll">
+        <canvas class="roll-canvas" id="rollCanvas" tabindex="0" aria-label="钢琴卷帘"></canvas>
+      </div>
+      <div class="velocity-panel">
+        <canvas class="velocity-canvas" id="velocityCanvas" height="88"></canvas>
+      </div>
+      <div class="roll-hint">
+        <span>双击：加音符</span><span>拖动：移动</span><span>右缘：改长度</span>
+        <span>Alt+上下拖：力度</span><span>删除：Delete</span><span>1-4：吸附</span>
+      </div>
+    </section>
+
+    <aside class="studio-panel studio-panel--right" id="inspector">
+      <div class="studio-panel__head">
+        <span>轨道属性</span>
+        <button class="btn--icon" id="closeInspector" aria-label="关闭检查器">×</button>
+      </div>
+      <div class="inspector">
+        <div class="field">
+          <label class="field__label" for="trackInstrument">乐器</label>
+          <select class="field__select" id="trackInstrument"></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="trackGain">音量 <span class="inspector__value" id="gainValue">-3 dB</span></label>
+          <input class="slider" type="range" id="trackGain" min="-24" max="6" step="0.5" value="-3">
+        </div>
+        <div class="field">
+          <label class="field__label" for="trackPan">声像 <span class="inspector__value" id="panValue">0</span></label>
+          <input class="slider" type="range" id="trackPan" min="-1" max="1" step="0.05" value="0">
+        </div>
+        <div class="field">
+          <label class="field__label" for="trackReverb">混响发送 <span class="inspector__value" id="reverbValue">0.2</span></label>
+          <input class="slider" type="range" id="trackReverb" min="0" max="1" step="0.05" value="0.2">
+        </div>
+        <div class="field">
+          <label class="field__label" for="trackRelease">释音 <span class="inspector__value" id="releaseValue">0.35 s</span></label>
+          <input class="slider" type="range" id="trackRelease" min="0.05" max="6" step="0.05" value="0.35">
+        </div>
+        <div class="field">
+          <label class="checkbox" id="pedalLabel"><input type="checkbox" id="trackPedal"> 延音踏板</label>
+          <label class="field__label" for="trackPedalRelease">踏板释音 <span class="inspector__value" id="pedalReleaseValue">4.0 s</span></label>
+          <input class="slider" type="range" id="trackPedalRelease" min="0.2" max="6" step="0.1" value="4">
+        </div>
+        <div class="divider"></div>
+        <div class="form-section">
+          <div class="form-section__title">项目设置</div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="settingTempo">速度</label>
+              <input class="field__input" id="settingTempo" type="number" min="30" max="240" value="96">
+            </div>
+            <div class="field">
+              <label class="field__label" for="settingBars">小节数</label>
+              <input class="field__input" id="settingBars" type="number" min="1" max="128" value="16">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="settingKey">调性</label>
+            <select class="field__select" id="settingKey"></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="settingMode">调式</label>
+            <select class="field__select" id="settingMode">
+              <option value="major">大调</option>
+              <option value="minor">小调</option>
+              <option value="dorian">多利亚</option>
+              <option value="mixolydian">混合利底亚</option>
+              <option value="pentatonic">五声</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint-box" id="selectionInfo">未选中音符</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="studio-transport">
+    <div class="transport-group">
+      <button class="btn--icon" id="rewindBtn" aria-label="回到开头">⏮</button>
+      <button class="btn--icon" id="playBtn" aria-label="播放">▶</button>
+      <button class="btn--icon" id="stopBtn" aria-label="停止">■</button>
+    </div>
+    <span class="transport-time" id="transportTime">00:00 / 00:00</span>
+    <div class="transport-progress"><div class="transport-progress__bar" id="renderProgress"></div></div>
+    <span class="tiny muted" id="renderState"></span>
+    <span class="spacer"></span>
+    <div class="transport-group">
+      <label for="zoomSelect">缩放</label>
+      <select class="field__select" id="zoomSelect" style="width:auto;height:28px">
+        <option value="0.5">50%</option>
+        <option value="1" selected>100%</option>
+        <option value="2">200%</option>
+        <option value="4">400%</option>
+      </select>
+    </div>
+    <div class="transport-group">
+      <label for="snapSelect">吸附</label>
+      <select class="field__select" id="snapSelect" style="width:auto;height:28px">
+        <option value="1">1/4</option>
+        <option value="0.5" selected>1/8</option>
+        <option value="0.25">1/16</option>
+        <option value="0.125">1/32</option>
+      </select>
+    </div>
+    <label class="checkbox"><input type="checkbox" id="metronomeToggle"> 节拍器</label>
+    <span class="mono-num tiny muted" id="tempoDisplay">96 BPM · 4/4</span>
+  </div>
+</div>
+
+<div class="modal" id="exportModal" hidden>
+  <div class="modal__panel">
+    <div class="modal__head"><span>导出项目</span><button class="btn--icon" data-close="exportModal">×</button></div>
+    <div class="modal__body">
+      <div class="field">
+        <label class="field__label" for="exportFormat">格式</label>
+        <select class="field__select" id="exportFormat">
+          <option value="mp3" selected>MP3（192kbps）</option>
+          <option value="wav">WAV（16bit PCM）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="exportSampleRate">采样率</label>
+        <select class="field__select" id="exportSampleRate">
+          <option value="44100" selected>44100 Hz</option>
+          <option value="48000">48000 Hz</option>
+        </select>
+      </div>
+      <label class="checkbox"><input type="checkbox" id="exportMetronome"> 包含节拍器</label>
+      <div class="progress" style="margin-top:16px"><div class="progress__bar" id="exportProgress" style="width:0"></div></div>
+      <p class="small muted" id="exportStatus" style="margin-top:8px">保存后即可导出</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close="exportModal">关闭</button>
+      <button class="btn btn--primary" id="exportStartBtn">开始导出</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_script %}/static/js/studio/app.js{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}AI 创作{% endblock %}
+
+{% block body %}
+<main class="page page--wide">
+  <section class="page-head">
+    <div>
+      <h1>AI 创作</h1>
+      <p class="page-head__meta" id="aiStatus">正在检查 AI 服务…</p>
+    </div>
+    <div class="page-head__actions">
+      <a class="btn" href="/library">我的项目</a>
+    </div>
+  </section>
+
+  <div class="ai-layout">
+    <section class="card ai-chat">
+      <div class="card__head">
+        <span>对话</span>
+        <span class="badge badge--muted" id="chatBadge">未选择项目</span>
+      </div>
+      <div class="ai-chat__log" id="chatLog">
+        <div class="empty">
+          <div class="empty__icon">♪</div>
+          <p>先在右侧创建或选择一个项目，再描述你想要的音乐</p>
+          <p class="tiny muted">AI 会在项目里生成/修改乐谱，并保留完整对话记录</p>
+        </div>
+      </div>
+      <form class="ai-chat__input" id="chatForm">
+        <textarea class="field__textarea" id="chatInput" rows="3" disabled
+          placeholder="先创建或选择项目后才能开始对话"></textarea>
+        <div class="ai-chat__actions">
+          <span class="tiny muted" id="chatHint">AI 会先说明改动，再输出完整乐谱并写入项目</span>
+          <div class="row gap-8">
+            <button class="btn" type="button" id="stopBtn" hidden>停止</button>
+            <button class="btn btn--primary" type="submit" id="sendBtn" disabled>发送</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card ai-config">
+      <div class="card__head">生成配置</div>
+      <div class="card__body">
+        <div class="field">
+          <label class="field__label" for="projectSelect">项目</label>
+          <select class="field__select" id="projectSelect"></select>
+          <div class="row" style="margin-top:8px">
+            <button class="btn btn--sm" type="button" id="newProjectBtn">新建项目</button>
+          </div>
+        </div>
+        <form class="ai-new-project" id="newProjectForm" hidden>
+          <div class="field">
+            <label class="field__label" for="newProjectName">项目名称</label>
+            <input class="field__input" id="newProjectName" maxlength="80" placeholder="例如：夏日清晨">
+          </div>
+          <div class="row gap-8">
+            <button class="btn btn--sm btn--primary" type="submit">创建</button>
+            <button class="btn btn--sm" type="button" id="cancelNewProject">取消</button>
+          </div>
+        </form>
+        <div class="field" style="margin-top:12px">
+          <label class="field__label" for="style">风格偏好</label>
+          <select class="field__select" id="style">
+            <option value="">由 AI 决定</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="field__label">可用乐器</span>
+          <div class="instrument-picker" id="instrumentChoices"></div>
+          <span class="field__hint">不选则由 AI 自由搭配</span>
+        </div>
+        <div class="ai-config__status small muted" id="resultStatus"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+
+{% block page_script %}/static/js/pages/ai.js{% endblock %}

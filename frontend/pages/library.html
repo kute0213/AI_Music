@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}项目{% endblock %}
+
+{% block body %}
+<main class="page">
+  <section class="page-head">
+    <div>
+      <h1>项目</h1>
+      <p class="page-head__meta">每个乐曲都是一个项目，包含轨道、版本与导出记录</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn" id="importBtn">导入乐谱</button>
+      <button class="btn btn--primary" id="newProjectBtn">新建项目</button>
+      <input type="file" id="importFile" accept="application/json,.json,audio/midi,.mid,.midi" hidden>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="row">
+        <input class="field__input" id="searchInput" placeholder="搜索项目名称" style="width:240px">
+        <button class="btn btn--sm" id="searchBtn">搜索</button>
+      </div>
+      <span class="small muted" id="libraryMeta"></span>
+    </div>
+    <div id="projectGrid" class="grid grid--3">
+      <div class="skeleton" style="height:160px"></div>
+      <div class="skeleton" style="height:160px"></div>
+      <div class="skeleton" style="height:160px"></div>
+    </div>
+    <div class="row row--between" style="margin-top:16px">
+      <span class="small muted" id="pageInfo"></span>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div>
+        <div class="section__title">从模板开始</div>
+        <p class="small muted" style="margin-top:4px">模板会复制为一个独立项目，不影响原模板</p>
+      </div>
+    </div>
+    <div id="templateGrid" class="grid grid--3"></div>
+  </section>
+</main>
+
+<div class="modal" id="newProjectModal" hidden>
+  <form class="modal__panel" id="newProjectForm">
+    <div class="modal__head"><span>新建项目</span><button class="btn--icon" type="button" data-close="newProjectModal">×</button></div>
+    <div class="modal__body">
+      <div class="field">
+        <label class="field__label" for="newTitle">项目名称</label>
+        <input class="field__input" id="newTitle" maxlength="80" value="未命名项目" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="newTempo">速度（BPM）</label>
+          <input class="field__input" id="newTempo" type="number" min="30" max="240" value="96">
+        </div>
+        <div class="field">
+          <label class="field__label" for="newBars">小节数</label>
+          <input class="field__input" id="newBars" type="number" min="1" max="128" value="16">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="newTemplate">起始内容</label>
+        <select class="field__select" id="newTemplate">
+          <option value="">空白项目</option>
+        </select>
+        <span class="field__hint">选择模板时将沿用模板的速度与小节数</span>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" type="button" data-close="newProjectModal">取消</button>
+      <button class="btn btn--primary" type="submit">创建并打开</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block page_script %}/static/js/pages/library.js{% endblock %}

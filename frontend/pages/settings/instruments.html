@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}乐器设置{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="/static/css/settings.css?v={{ boot.version }}">{% endblock %}
+
+{% block body %}
+<div class="settings-shell">
+  {% include "partials/settings_nav.html" %}
+  <main class="settings-main">
+    <section class="page-head">
+      <div><h1>乐器</h1><p class="page-head__meta">禁用后编曲台与 AI 都不会再使用该乐器</p></div>
+      <span class="small muted" id="instrumentMeta"></span>
+    </section>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>乐器</th><th>分类</th><th>发声法</th><th>音域</th><th>状态</th><th style="text-align:right">操作</th></tr></thead>
+        <tbody id="instrumentRows"><tr><td colspan="6"><div class="skeleton"></div></td></tr></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block page_script %}/static/js/pages/settings-instruments.js{% endblock %}

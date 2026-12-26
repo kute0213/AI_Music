@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}设置{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="/static/css/settings.css?v={{ boot.version }}">{% endblock %}
+
+{% block body %}
+<div class="settings-shell">
+  {% include "partials/settings_nav.html" %}
+  <main class="settings-main">
+    <section class="page-head">
+      <div><h1>偏好</h1><p class="page-head__meta">只影响本机，保存后立即生效</p></div>
+      <div class="page-head__actions">
+        <button class="btn" id="testAiBtn" type="button">测试 AI</button>
+        <button class="btn btn--primary" id="saveSettingsBtn" type="submit" form="settingsForm">保存</button>
+      </div>
+    </section>
+
+    <form id="settingsForm">
+      <div class="grid grid--2">
+        <section class="card form-section">
+          <div class="card__head">渲染与存储</div>
+          <div class="card__body">
+            <div class="field">
+              <label class="field__label" for="max_render_seconds">单个项目最长时长（秒）</label>
+              <input class="field__input" id="max_render_seconds" type="number" min="30" max="3600">
+            </div>
+            <div class="field">
+              <label class="field__label" for="max_upload_mb">录音上传上限（MB）</label>
+              <input class="field__input" id="max_upload_mb" type="number" min="1" max="500">
+            </div>
+            <p class="field__hint">超出上限的项目无法保存或导出，录音上传会被拒绝。</p>
+          </div>
+        </section>
+
+        <section class="card form-section">
+          <div class="card__head">本机数据</div>
+          <div class="card__body">
+            <dl class="kv" id="storageInfo">
+              <dt>版本</dt><dd>-</dd>
+              <dt>渲染文件</dt><dd>-</dd>
+              <dt>录音文件</dt><dd>-</dd>
+              <dt>数据库</dt><dd>-</dd>
+              <dt>FFmpeg</dt><dd>-</dd>
+            </dl>
+            <p class="small muted" id="ffmpegHint"></p>
+            <button class="btn btn--sm" id="cleanupBtn" type="button" style="margin-top:16px">清理试听缓存</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card form-section" style="margin-top:24px">
+        <div class="card__head">AI 服务</div>
+        <div class="card__body">
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="ai_provider">Provider</label>
+              <select class="field__select" id="ai_provider">
+                <option value="none">不启用（本地规则生成）</option>
+                <option value="openai">OpenAI</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="custom">自定义（OpenAI 兼容）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ai_model">模型</label>
+              <input class="field__input" id="ai_model" placeholder="填写服务商提供的模型名">
+              <span class="field__hint">按服务商当前文档填写，模型名以服务商为准</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ai_base_url">Base URL</label>
+            <input class="field__input" id="ai_base_url" placeholder="https://api.deepseek.com/v1">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ai_api_key">API Key</label>
+            <div class="secret-row">
+              <input class="field__input" id="ai_api_key" placeholder="sk-…（保存后仅显示末 4 位）">
+              <button class="btn btn--sm" id="clearKeyBtn" type="button">清空</button>
+            </div>
+            <span class="field__hint" id="keyHint">留空表示不修改</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="ai_timeout_sec">超时（秒）</label>
+              <input class="field__input" id="ai_timeout_sec" type="number" min="10" max="180">
+            </div>
+            <div class="field" style="justify-content:flex-end">
+              <label class="checkbox"><input type="checkbox" id="ai_auto_fallback"> 上游失败时自动本地降级</label>
+            </div>
+          </div>
+          <p class="small muted" id="aiTestResult"></p>
+        </div>
+      </section>
+
+      <section class="card form-section" style="margin-top:24px">
+        <div class="card__head">音源（SoundFont）</div>
+        <div class="card__body">
+          <div class="row row--between" style="gap:16px;flex-wrap:wrap">
+            <div>
+              <div class="small" id="sfState">检查音源中…</div>
+              <div class="tiny muted" id="sfMeta"></div>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn btn--sm" id="sfDownloadBtn" type="button">下载音源</button>
+              <label class="btn btn--sm" style="cursor:pointer">
+                上传 .sf2
+                <input type="file" id="sfUploadInput" accept=".sf2" hidden>
+              </label>
+              <button class="btn btn--sm" id="sfDeleteBtn" type="button">删除</button>
+            </div>
+          </div>
+          <label class="checkbox" style="margin-top:12px">
+            <input type="checkbox" id="use_soundfont"> 使用采样音源（关闭后回退到内置合成音色）
+          </label>
+          <p class="small muted" style="margin-top:8px">
+            采样音源决定乐器真实度。首次使用可点“下载音源”自动获取 GM SoundFont（约 130MB），也可上传自己的 .sf2。
+          </p>
+          <p class="small muted" id="sfProgress"></p>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">保存设置</button>
+        <span class="small muted" id="saveState">修改后点击保存</span>
+      </div>
+    </form>
+  </main>
+</div>
+{% endblock %}
+
+{% block page_script %}/static/js/pages/settings.js{% endblock %}

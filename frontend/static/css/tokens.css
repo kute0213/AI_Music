@@ -1,0 +1,54 @@
+/* 设计令牌：全站唯一色彩/间距/字号来源（见 docs/08） */
+:root {
+  --ink: #0a0a0a;
+  --ink-soft: #2b2b2b;
+  --muted: #6f6f6f;
+  --faint: #9a9a9a;
+  --line: #e2e2e2;
+  --line-strong: #0a0a0a;
+  --paper: #ffffff;
+  --mist: #f5f5f4;
+  --fog: #ededec;
+  --invert: #ffffff;
+  --danger: #b3261e;
+  --success: #1b5e20;
+
+  --font-sans: "Inter", -apple-system, "Helvetica Neue", Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --fs-40: 40px;
+  --lh-tight: 1.2;
+  --lh-body: 1.6;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --radius: 0px;
+  --border: 1px solid var(--line);
+  --border-strong: 1px solid var(--ink);
+  --header-h: 56px;
+  --transport-h: 56px;
+  --sidebar-w: 240px;
+  --inspector-w: 300px;
+  --row-h: 14px;
+  --beat-w: 48px;
+
+  --z-modal: 100;
+  --z-toast: 200;
+  --dur-fast: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}

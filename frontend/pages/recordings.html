@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}录音{% endblock %}
+
+{% block body %}
+<main class="page">
+  <section class="page-head">
+    <div>
+      <h1>录音</h1>
+      <p class="page-head__meta">用麦克风录制，或管理已上传的音频</p>
+    </div>
+  </section>
+
+  <section class="card section">
+    <div class="card__head">麦克风录制</div>
+    <div class="card__body">
+      <div class="row row--wrap" style="gap:16px">
+        <button class="btn btn--primary" id="recordBtn">开始录制</button>
+        <button class="btn" id="stopBtn" disabled>停止并上传</button>
+        <span class="mono-num" id="recordTimer">00:00.0</span>
+        <span class="small muted" id="recordHint">首次使用需允许浏览器访问麦克风</span>
+      </div>
+      <div class="progress" style="margin-top:16px;height:6px"><div class="progress__bar" id="recordLevel" style="width:0"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="section__title">我的录音</div>
+      <span class="small muted" id="recordingMeta"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>标题</th><th>时长</th><th>大小</th><th>时间</th><th style="text-align:right">操作</th></tr></thead>
+        <tbody id="recordingRows"><tr><td colspan="5"><div class="skeleton"></div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="row row--between" style="margin-top:16px">
+      <span class="small muted" id="recPageInfo"></span>
+      <div class="pager" id="recPager"></div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block page_script %}/static/js/pages/recordings.js{% endblock %}

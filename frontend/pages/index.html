@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}工作台{% endblock %}
+
+{% block body %}
+<main class="page">
+  <section class="hero">
+    <div class="hero__main">
+      <span class="badge">本地自部署</span>
+      <h1>把脑子里的旋律，写成能听的作品</h1>
+      <p class="hero__lead">42 件程序化乐器 · 多轨钢琴卷帘 · 服务端渲染导出 · AI 辅助作曲。数据全部保存在本机，无需注册登录。</p>
+      <div class="row row--wrap">
+        <a class="btn btn--primary" href="/library">新建项目</a>
+        <a class="btn" href="/ai">AI 生成</a>
+        <a class="btn" href="/studio">打开编曲台</a>
+      </div>
+    </div>
+    <ol class="hero__steps">
+      <li><span>01</span><div><strong>选择乐器</strong><p>从钢琴、弦乐到鼓组，双击卷帘写入音符。</p></div></li>
+      <li><span>02</span><div><strong>编辑与试听</strong><p>拖动音高、改长度、调力度，空格试听。</p></div></li>
+      <li><span>03</span><div><strong>渲染导出</strong><p>一键导出 WAV / MP3 / MIDI，或保存录音。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="section__title">最近项目</div>
+      <a class="btn btn--text" href="/library">全部项目</a>
+    </div>
+    <div id="recentProjects" class="grid grid--4">
+      <div class="skeleton" style="height:96px"></div>
+      <div class="skeleton" style="height:96px"></div>
+      <div class="skeleton" style="height:96px"></div>
+      <div class="skeleton" style="height:96px"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="section__title">乐器速览</div>
+      <span class="small muted">点击试听中音 C</span>
+    </div>
+    <div id="instrumentGrid" class="grid grid--4"></div>
+  </section>
+</main>
+{% endblock %}
+
+{% block page_script %}/static/js/pages/index.js{% endblock %}

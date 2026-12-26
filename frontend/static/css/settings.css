@@ -1,0 +1,80 @@
+/* 设置页 */
+.settings-shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.settings-nav {
+  border-right: var(--border-strong);
+  padding: var(--sp-4) 0;
+  background: var(--paper);
+}
+
+.settings-nav__title {
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-11);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: var(--sp-2);
+}
+
+.settings-nav a {
+  display: block;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-13);
+  border-left: 2px solid transparent;
+  border-bottom: none;
+}
+.settings-nav a:hover { background: var(--mist); }
+.settings-nav a[aria-current="page"] {
+  border-left-color: var(--ink);
+  background: var(--mist);
+  font-weight: 600;
+}
+
+.settings-main {
+  padding: var(--sp-5);
+  min-width: 0;
+}
+
+.form-section { margin-bottom: var(--sp-5); }
+.form-section__title {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  border-bottom: var(--border);
+}
+
+.secret-row { display: flex; gap: var(--sp-2); align-items: center; }
+.secret-row .field__input { flex: 1; }
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: var(--border);
+}
+
+.kv { display: grid; grid-template-columns: 120px 1fr; gap: var(--sp-2); font-size: var(--fs-12); }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--font-mono); }
+
+@media (max-width: 768px) {
+  .settings-shell { grid-template-columns: 1fr; }
+  .settings-nav {
+    display: flex;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: var(--border-strong);
+    padding: var(--sp-1);
+  }
+  .settings-nav__title { display: none; }
+  .settings-nav a { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+  .settings-nav a[aria-current="page"] { border-left: none; border-bottom-color: var(--ink); }
+  .settings-main { padding: var(--sp-3); }
+  .kv { grid-template-columns: 96px 1fr; }
+}

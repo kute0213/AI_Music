@@ -1,0 +1,97 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, figure, blockquote {
+  margin: 0;
+}
+
+h1 { font-size: var(--fs-28); line-height: var(--lh-tight); font-weight: 700; }
+h2 { font-size: var(--fs-20); line-height: var(--lh-tight); font-weight: 700; }
+h3 { font-size: var(--fs-16); font-weight: 600; }
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+a:hover { border-bottom-color: var(--ink); }
+
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+img, svg { display: block; max-width: 100%; }
+
+code, kbd, samp, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+kbd {
+  border: var(--border);
+  border-bottom-width: 2px;
+  padding: 0 4px;
+  font-size: var(--fs-11);
+}
+
+::selection { background: var(--ink); color: var(--invert); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: var(--fs-12); }
+.tiny { font-size: var(--fs-11); }
+.mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.danger-text { color: var(--danger); }
+.success-text { color: var(--success); }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* 滚动条：细、灰、无圆角 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--mist); }
+::-webkit-scrollbar-thumb { background: #c9c9c8; border: 2px solid var(--mist); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
